@@ -1,0 +1,2420 @@
+
+/* =========================================================
+   FOR DIYUUU ❤️
+   ROMANTIC SCRAPBOOK WEBSITE
+   Main Stylesheet
+========================================================= */
+
+
+/* =========================================================
+   01. GLOBAL RESET & ROOT VARIABLES
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #493d62;
+  --muted: #8e809e;
+  --pink: #d96b91;
+  --paper: #fffaf3;
+  --purple: #28214f;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #51477c 0%,
+    #302957 42%,
+    #171632 100%
+  );
+  padding: 0 16px 28px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   02. NIGHT SKY BACKGROUND
+========================================================= */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.moon {
+  position: absolute;
+  right: 12%;
+  top: 9%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff2cf;
+  box-shadow: 0 0 28px #fff1c866;
+}
+
+.moon:after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: -7px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #37305f;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff5d7;
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.cloud {
+  position: absolute;
+  width: 240px;
+  height: 55px;
+  border-radius: 50%;
+  background: #a9a2ca20;
+  filter: blur(2px);
+  animation: cloudDrift 32s linear infinite;
+}
+
+.cloud:before,
+.cloud:after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud:before {
+  width: 110px;
+  height: 85px;
+  left: 42px;
+  top: -36px;
+}
+
+.cloud:after {
+  width: 130px;
+  height: 90px;
+  right: 32px;
+  top: -44px;
+}
+
+.cloud-one {
+  left: -80px;
+  top: 30%;
+}
+
+.cloud-two {
+  right: -110px;
+  top: 61%;
+  animation-duration: 42s;
+  animation-direction: reverse;
+}
+
+.skyline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  opacity: .2;
+  color: #aaa0d1;
+}
+
+.skyline span {
+  font-size: 70px;
+  line-height: 1;
+}
+
+.ambient-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.float-heart {
+  position: absolute;
+  bottom: -40px;
+  color: #ff9fbe;
+  opacity: 0;
+  animation: floatUp var(--dur, 9s) linear forwards;
+  text-shadow: 0 0 12px #ff9fbe55;
+}
+
+
+/* =========================================================
+   03. MAIN APP LAYOUT
+========================================================= */
+
+.app-shell {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 610px);
+  margin: 0 auto;
+  padding-top: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f7eafa;
+  margin: 0 3px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Caveat", cursive;
+  font-size: 23px;
+  letter-spacing: .3px;
+}
+
+.brand-heart {
+  color: #ff9cba;
+  font-size: 21px;
+  text-shadow: 0 0 12px #ff9cba;
+}
+
+.date-chip {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #d7c9ec;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  padding: 7px 10px;
+}
+
+
+/* =========================================================
+   04. SCRAPBOOK BOOK & PAGE
+========================================================= */
+
+.book-wrap {
+  position: relative;
+  padding: 0 7px 10px;
+}
+
+.book-shadow {
+  position: absolute;
+  inset: 20px 18px 0;
+  border-radius: 18px;
+  background: #0c0927;
+  filter: blur(22px);
+  opacity: .55;
+}
+
+.book {
+  position: relative;
+  perspective: 1600px;
+  border-radius: 8px 17px 17px 8px;
+  box-shadow: 0 14px 35px #09071e80, inset 7px 0 0 #eadbc7;
+}
+
+.page-edge {
+  position: absolute;
+  z-index: 0;
+  top: 8px;
+  bottom: 8px;
+  right: -5px;
+  width: 8px;
+  border-radius: 0 8px 8px 0;
+  background: repeating-linear-gradient(
+    180deg,
+    #e9ddcf 0 2px,
+    #cbbda9 2px 3px
+  );
+}
+
+.page {
+  position: relative;
+  min-height: 680px;
+  background: var(--paper);
+  border-radius: 8px 15px 15px 8px;
+  padding: 25px clamp(19px, 5vw, 36px) 48px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: inset 13px 0 18px -17px #7b604b;
+}
+
+.page:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #e7d8c7 0, #fffaf3 4%, transparent 12%),
+    radial-gradient(#d8c8b41a .7px, transparent .7px);
+  background-size: auto, 7px 7px;
+}
+
+.page-topline,
+.page-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a99bad;
+}
+
+.tiny-heart {
+  color: #e28aa7;
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   05. STORY PANELS & HEADINGS
+========================================================= */
+
+.story-panel {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 570px;
+  padding: 28px 0 15px;
+  text-align: center;
+  animation: panelIn .55s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.story-panel.active {
+  display: block;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  color: #b18da1;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  color: #514366;
+  line-height: 1.12;
+  margin: 0 0 15px;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 58px);
+}
+
+h2 {
+  font-size: clamp(31px, 7vw, 43px);
+}
+
+h1 em,
+h2 em {
+  font-family: "Caveat", cursive;
+  color: #d56e94;
+  font-style: normal;
+  font-size: 1.22em;
+}
+
+.pink {
+  color: #df7197;
+}
+
+.lead {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #897b91;
+  margin: 0 auto 22px;
+  max-width: 330px;
+}
+
+.compact {
+  font-size: 12px;
+  margin-top: -5px;
+}
+
+
+/* =========================================================
+   06. WELCOME PAGE
+========================================================= */
+
+.welcome-art {
+  height: 190px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+}
+
+.big-heart {
+  font-size: 104px;
+  color: #e981a3;
+  text-shadow: 0 10px 22px #e981a344;
+  animation: heartBeat 2.1s ease-in-out infinite;
+  z-index: 2;
+}
+
+.orbit {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #e6a9bc88;
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleY(.45);
+}
+
+.orbit-b {
+  width: 190px;
+  height: 190px;
+  transform: rotate(55deg) scaleY(.42);
+  border-color: #bba8d688;
+}
+
+.spark {
+  position: absolute;
+  color: #d98aa5;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.s1 {
+  top: 22px;
+  left: 25%;
+}
+
+.s2 {
+  right: 22%;
+  top: 53px;
+  animation-delay: .5s;
+}
+
+.s3 {
+  bottom: 22px;
+  right: 30%;
+  animation-delay: 1s;
+}
+
+.sticker {
+  position: absolute;
+  background: #f5e3e6;
+  color: #aa7189;
+  padding: 9px 12px;
+  font-family: "Caveat", cursive;
+  font-size: 15px;
+  line-height: 1.05;
+  box-shadow: 0 4px 10px #a57c8a22;
+}
+
+.sticker-left {
+  left: 2px;
+  top: 320px;
+  transform: rotate(-9deg);
+}
+
+.sticker-right {
+  right: 2px;
+  top: 355px;
+  transform: rotate(8deg);
+  background: #eee6f1;
+}
+
+.primary-btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 21px;
+  background: linear-gradient(135deg, #d96e96, #bd6a9a);
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 8px 18px #d96e9644;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 22px #d96e9655;
+}
+
+.primary-btn span {
+  font-size: 17px;
+  margin-left: 8px;
+}
+
+.handwritten {
+  font-family: "Caveat", cursive;
+  font-size: 18px;
+  color: #b18da1;
+  margin: 17px 0 0;
+}
+
+
+/* =========================================================
+   07. LETTER PAGE
+========================================================= */
+
+.tape {
+  position: absolute;
+  top: 2px;
+  left: 40%;
+  width: 75px;
+  height: 20px;
+  background: #e9c9c6aa;
+  transform: rotate(-4deg);
+}
+
+.letter-paper {
+  position: relative;
+  text-align: left;
+  max-width: 410px;
+  margin: 22px auto 0;
+  padding: 24px 23px 21px;
+  background: #fffdf8;
+  border: 1px solid #f0e3d7;
+  box-shadow: 0 7px 20px #79614d16;
+  transform: rotate(-.5deg);
+  animation: paperFloat 4.5s ease-in-out infinite;
+}
+
+.letter-paper:before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #e7d4d3;
+  pointer-events: none;
+}
+
+.letter-paper h3 {
+  font-family: "Caveat", cursive;
+  font-size: 25px;
+  color: #bd7190;
+  margin: 0 0 12px;
+}
+
+.letter-paper p {
+  font-family: "Caveat", cursive;
+  font-size: 19px;
+  line-height: 1.38;
+  color: #76687d;
+  margin: 9px 0;
+}
+
+.letter-flower {
+  position: absolute;
+  right: 18px;
+  top: 13px;
+  color: #d889a4;
+  font-size: 23px;
+}
+
+.signature {
+  text-align: right;
+  font-family: "Caveat", cursive;
+  font-size: 21px;
+  color: #bf6e8e;
+  margin-top: 10px;
+}
+
+
+/* =========================================================
+   08. MEMORIES PAGE
+========================================================= */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  max-width: 380px;
+  margin: 22px auto 10px;
+}
+
+.memory-card {
+  background: white;
+  padding: 8px 8px 12px;
+  box-shadow: 0 5px 14px #66506c1b;
+  border: 1px solid #eee5e4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.rotate-left {
+  transform: rotate(-3deg);
+}
+
+.rotate-right {
+  transform: rotate(3deg);
+}
+
+.photo-placeholder {
+  height: 105px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f4dce5, #e8dff0);
+  font-size: 42px;
+  color: #cb7896;
+}
+
+.photo-placeholder.flower {
+  background: linear-gradient(135deg, #f6e8d6, #e8dff0);
+  color: #c78d9b;
+}
+
+.photo-placeholder.moon-mini {
+  background: linear-gradient(135deg, #d8d5eb, #f6e6e7);
+  color: #8577a9;
+}
+
+.photo-placeholder.star-mini {
+  background: linear-gradient(135deg, #f4e4d5, #e6dced);
+  color: #bd8ba3;
+}
+
+.memory-card b {
+  font-family: "Caveat", cursive;
+  font-size: 18px;
+  font-weight: 600;
+  color: #665775;
+}
+
+.memory-card small {
+  font-size: 9px;
+  color: #a495a7;
+}
+
+.photo-hint {
+  font-size: 9px;
+  color: #ad9eae;
+}
+
+
+/* =========================================================
+   09. REASONS PAGE
+========================================================= */
+
+.reasons-list {
+  display: grid;
+  gap: 7px;
+  text-align: left;
+  max-width: 430px;
+  margin: 20px auto 0;
+}
+
+.reasons-list div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #fffdf9;
+  border: 1px solid #f0e6e4;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 11px;
+  color: #756981;
+  box-shadow: 0 3px 8px #6b58700b;
+}
+
+.reasons-list i {
+  font-style: normal;
+  font-family: "Caveat", cursive;
+  font-size: 17px;
+  color: #d17d9a;
+  min-width: 22px;
+}
+
+
+/* =========================================================
+   10. PROMISE PAGE
+========================================================= */
+
+.promise-note {
+  max-width: 430px;
+  margin: 25px auto 15px;
+  padding: 18px 17px;
+  background: #fffdf8;
+  border: 1px solid #f0e3d7;
+  box-shadow: 0 6px 18px #79614d14;
+  text-align: left;
+  transform: rotate(.4deg);
+}
+
+.promise-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #eadfe0;
+}
+
+.promise-row:last-child {
+  border: 0;
+}
+
+.promise-row span {
+  color: #d77b9a;
+  font-size: 17px;
+}
+
+.promise-row p {
+  margin: 1px 0;
+  font-family: "Caveat", cursive;
+  font-size: 19px;
+  line-height: 1.25;
+  color: #74647b;
+}
+
+.wax-seal {
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 15px auto 0;
+  background: radial-gradient(circle at 35% 30%, #eaa2ae, #b94e75);
+  color: #fff0ef;
+  font-family: "Caveat", cursive;
+  font-size: 17px;
+  box-shadow: 0 4px 10px #a3446644;
+}
+
+
+/* =========================================================
+   11. QUESTION / QUIZ PAGE
+========================================================= */
+
+.question-art {
+  font-size: 56px;
+  margin: 24px 0 12px;
+  animation: paperFloat 3s ease-in-out infinite;
+}
+
+.question-text {
+  font-family: "Caveat", cursive;
+  font-size: 27px;
+  line-height: 1.25;
+  color: #79677e;
+  max-width: 350px;
+  margin: 20px auto 24px;
+}
+
+.answer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-width: 270px;
+  margin: auto;
+}
+
+.answer-btn {
+  border: 1px solid #e7c6d1;
+  border-radius: 25px;
+  padding: 13px 18px;
+  background: #fff;
+  color: #bd6d8e;
+  font-weight: 700;
+  font-size: 12px;
+  box-shadow: 0 4px 10px #6f51600d;
+  transition: .2s;
+}
+
+.answer-btn:hover {
+  transform: translateY(-2px);
+  background: #fff1f5;
+}
+
+.yes-btn {
+  background: #d97999;
+  color: white;
+  border-color: #d97999;
+}
+
+.answer-result {
+  min-height: 25px;
+  font-family: "Caveat", cursive;
+  font-size: 21px;
+  color: #c7658c;
+  margin: 15px 0 0;
+}
+
+
+/* =========================================================
+   12. WISH PAGE
+========================================================= */
+
+.wish-card {
+  max-width: 390px;
+  margin: 28px auto;
+  padding: 27px 22px;
+  background: #fffdf8;
+  border: 1px solid #f0e2d9;
+  box-shadow: 0 8px 22px #79614d16;
+  transform: rotate(-.6deg);
+}
+
+.wish-icon {
+  font-size: 43px;
+  margin-bottom: 12px;
+}
+
+.wish-card p {
+  font-family: "Caveat", cursive;
+  font-size: 22px;
+  line-height: 1.35;
+  color: #79677e;
+  margin: 12px 0;
+}
+
+.wish-sign {
+  font-family: "Caveat", cursive;
+  font-size: 22px;
+  color: #c86d91;
+  margin-top: 17px;
+}
+
+
+/* =========================================================
+   13. FINAL PAGE
+========================================================= */
+
+.final-panel {
+  padding-top: 48px;
+}
+
+.final-heart {
+  font-size: 74px;
+  color: #df789a;
+  text-shadow: 0 8px 20px #d56e9444;
+  animation: heartBeat 1.8s infinite;
+  margin: 0 0 17px;
+}
+
+.final-line {
+  font-family: "Caveat", cursive;
+  font-size: 22px;
+  color: #9a8299;
+  margin: 27px 0;
+}
+
+.final-sign {
+  font-family: "Caveat", cursive;
+  font-size: 27px;
+  color: #c96e91;
+  line-height: 1.2;
+  margin: 28px 0;
+}
+
+.final-sign small {
+  font-size: 19px;
+  color: #897b91;
+}
+
+.replay-btn {
+  margin-top: 8px;
+}
+
+
+/* =========================================================
+   14. PAGE FOOTER & NAVIGATION
+========================================================= */
+
+.page-footer {
+  position: absolute;
+  bottom: 18px;
+  left: 25px;
+  right: 25px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.page-footer span:first-child {
+  font-family: "Caveat", cursive;
+  font-size: 16px;
+  color: #d0809d;
+}
+
+.page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  margin: 13px auto 0;
+  color: #f8eafa;
+}
+
+.nav-arrow {
+  width: 47px;
+  height: 47px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #ffffff16;
+  color: #fff;
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 15px #0b092a33;
+  transition: transform .2s, background .2s;
+}
+
+.nav-arrow:not(:disabled):hover {
+  background: #e17fa1;
+  transform: scale(1.07);
+}
+
+.nav-arrow:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.progress-wrap {
+  width: 115px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 9px;
+  background: #ffffff35;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: #f6b0c5;
+  border-radius: 9px;
+  transition: width .35s;
+}
+
+#progressText {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #e9d9f0;
+}
+
+.nav-hint {
+  text-align: center;
+  color: #c8bbdc;
+  font-size: 10px;
+  letter-spacing: .5px;
+  margin: 9px 0 0;
+}
+
+.nav-hint span {
+  color: #ffb2ca;
+  margin-left: 4px;
+}
+
+
+/* =========================================================
+   15. TOAST NOTIFICATION
+========================================================= */
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 24px) scale(.94);
+  width: min( calc(100% - 30px), 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid #ffffff8a;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #fff8f5f5, #fce7f0f5);
+  color: #81536e;
+  box-shadow: 0 12px 35px #100c2d66;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, transform .3s, visibility .3s;
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.toast-heart {
+  font-size: 24px;
+  color: #df7197;
+  animation: heartBeat .9s infinite;
+}
+
+.toast-spark {
+  color: #c18aae;
+  font-size: 20px;
+  animation: sparkle 1.4s infinite;
+}
+
+
+/* =========================================================
+   16. MAIN ANIMATIONS
+========================================================= */
+
+@keyframes twinkle {
+  from {
+    opacity: .25;
+    transform: scale(.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes cloudDrift {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 110vw 10px;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0) scale(.7);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: .65;
+  }
+
+  85% {
+    opacity: .5;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(35deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.12);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .35;
+    transform: scale(.75) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(25deg);
+  }
+}
+
+@keyframes paperFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(22px) rotateY(-5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+@keyframes turnNext {
+  0% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+
+  45% {
+    transform: rotateY(-13deg) translateX(-8px);
+    opacity: .65;
+  }
+
+  100% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes turnPrev {
+  0% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+
+  45% {
+    transform: rotateY(13deg) translateX(8px);
+    opacity: .65;
+  }
+
+  100% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   17. ORIGINAL RESPONSIVE SETTINGS
+========================================================= */
+
+@media (max-width: 430px) {
+  body {
+    padding: 0 10px 22px;
+  }
+
+  .app-shell {
+    padding-top: 13px;
+  }
+
+  .topbar {
+    margin-bottom: 12px;
+  }
+
+  .page {
+    min-height: 650px;
+    padding: 21px 17px 45px;
+  }
+
+  .story-panel {
+    min-height: 550px;
+    padding-top: 24px;
+  }
+
+  .welcome-art {
+    height: 165px;
+  }
+
+  .big-heart {
+    font-size: 94px;
+  }
+
+  .sticker-left {
+    top: 302px;
+  }
+
+  .sticker-right {
+    top: 337px;
+  }
+
+  .letter-paper {
+    padding: 20px 17px;
+  }
+
+  .letter-paper p {
+    font-size: 18px;
+  }
+
+  .photo-placeholder {
+    height: 92px;
+  }
+
+  .reasons-list {
+    gap: 6px;
+  }
+
+  .reasons-list div {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .promise-row p {
+    font-size: 18px;
+  }
+
+  .page-footer {
+    left: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 431px) {
+  .page {
+    min-height: 610px;
+  }
+
+  .story-panel {
+    min-height: 500px;
+  }
+
+  .welcome-art {
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================================
+   18. OPENING LOVE SEQUENCE
+   Heart -> Envelope -> Letter
+========================================================= */
+
+.love-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #514578 0%,
+    #2b2454 52%,
+    #171632 100%
+  );
+  animation: introExit .8s ease 4.25s forwards;
+  pointer-events: none;
+}
+
+.intro-heart {
+  position: absolute;
+  color: #ff9fbd;
+  font-size: clamp(105px, 25vw, 155px);
+  text-shadow: 0 0 22px #ff9fbd88, 0 0 65px #f18bad66;
+  animation: introHeart 1.75s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.intro-envelope {
+  position: absolute;
+  width: min( min(78vw, 330px), 330px);
+  height: 205px;
+  opacity: 0;
+  transform: translateY(24px) scale(.82);
+  animation: envelopeArrive .65s cubic-bezier(.2, .8, .2, 1) 1.65s forwards;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #f9e9e8;
+  box-shadow: 0 22px 55px #08051f66;
+}
+
+.envelope-letter {
+  position: absolute;
+  z-index: 2;
+  left: 9%;
+  right: 9%;
+  bottom: 13px;
+  height: 155px;
+  border-radius: 7px 7px 3px 3px;
+  background: #fffdf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #a96b89;
+  font: 600 24px 'Caveat', cursive;
+  box-shadow: 0 2px 9px #59405c22;
+  animation: letterRise .9s cubic-bezier(.2, .8, .2, 1) 2.85s both;
+}
+
+.envelope-letter b {
+  font: 32px Georgia, serif;
+  color: #df789a;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 115px;
+  background: #edcbd7;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  animation: flapOpen .7s ease-in-out 2.45s forwards;
+  filter: drop-shadow(0 3px 2px #8e5e7666);
+}
+
+.envelope-front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background:
+    linear-gradient(145deg, transparent 49.5%, #f4dce2 50%) left / 50% 100% no-repeat,
+    linear-gradient(215deg, transparent 49.5%, #f0d4dd 50%) right / 50% 100% no-repeat;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff0f4;
+  background: #d77b9a;
+  box-shadow: 0 3px 9px #89516a66;
+  font-size: 18px;
+  animation: sealFade .35s ease 2.35s forwards;
+}
+
+.intro-caption {
+  position: absolute;
+  top: calc(50% + 145px);
+  margin: 0;
+  color: #f8dce8;
+  font: 22px 'Caveat', cursive;
+  opacity: 0;
+  animation: captionIn .6s ease 3.25s forwards;
+}
+
+
+/* =========================================================
+   19. INTRO ANIMATIONS
+========================================================= */
+
+@keyframes introHeart {
+  0% {
+    opacity: 0;
+    transform: scale(.25);
+  }
+
+  18% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  32% {
+    transform: scale(.96);
+  }
+
+  46% {
+    transform: scale(1.08);
+  }
+
+  62% {
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes envelopeArrive {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flapOpen {
+  to {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+}
+
+@keyframes sealFade {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.4);
+  }
+}
+
+@keyframes letterRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-105px);
+    opacity: 1;
+  }
+}
+
+@keyframes captionIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introExit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+
+/* =========================================================
+   20. PAGE LEAF FLIP - ORIGINAL OVERRIDES
+========================================================= */
+
+.page {
+  perspective: 1400px;
+  transform: none !important;
+  overflow: hidden;
+}
+
+.page.turn-next,
+.page.turn-prev {
+  animation: none !important;
+}
+
+.turning-leaf {
+  display: block !important;
+  position: absolute !important;
+  z-index: 9 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 28px clamp(19px, 5vw, 36px) 15px !important;
+  background: linear-gradient(90deg, #e8d8c8 0, #fffaf3 7%, #fffaf3 100%) !important;
+  border-radius: 3px 12px 12px 3px;
+  box-shadow: 0 3px 18px #47344c30;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  overflow: hidden;
+  animation: leafFlipNext .78s cubic-bezier(.55, .05, .25, 1) forwards !important;
+}
+
+.turning-leaf.turning-prev {
+  transform-origin: right center;
+  animation: leafFlipPrev .78s cubic-bezier(.55, .05, .25, 1) forwards !important;
+  border-radius: 12px 3px 3px 12px;
+}
+
+.turning-leaf.turning-next {
+  transform-origin: left center;
+}
+
+.turning-leaf:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ffffff00 35%, #4b355222 100%);
+  backface-visibility: hidden;
+}
+
+@keyframes leafFlipNext {
+  0% {
+    transform: rotateY(0);
+    filter: brightness(1);
+    opacity: 1;
+  }
+
+  45% {
+    filter: brightness(.88);
+  }
+
+  100% {
+    transform: rotateY(-180deg);
+    filter: brightness(.72);
+    opacity: .98;
+  }
+}
+
+@keyframes leafFlipPrev {
+  0% {
+    transform: rotateY(0);
+    filter: brightness(1);
+    opacity: 1;
+  }
+
+  45% {
+    filter: brightness(.88);
+  }
+
+  100% {
+    transform: rotateY(180deg);
+    filter: brightness(.72);
+    opacity: .98;
+  }
+}
+
+
+/* =========================================================
+   21. INTRO MOBILE & ACCESSIBILITY OVERRIDES
+========================================================= */
+
+@media (max-width: 430px) {
+  .turning-leaf {
+    padding: 24px 17px 15px !important;
+  }
+
+  .intro-envelope {
+    height: 185px;
+  }
+
+  .intro-caption {
+    top: calc(50% + 132px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .love-intro {
+    display: none;
+  }
+
+  .turning-leaf {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   22. FINAL BLUE-VIOLET NIGHT SKY POLISH
+========================================================= */
+
+body {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #5364a6 0%,
+    #34356f 42%,
+    #171a48 100%
+  );
+}
+
+.moon {
+  width: clamp(46px, 13vw, 68px);
+  height: clamp(46px, 13vw, 68px);
+  right: 8%;
+  top: 7%;
+  background: #fff4d2;
+  box-shadow: 0 0 22px #fff3c977, 0 0 55px #c7c8ff44;
+}
+
+.moon:after {
+  width: clamp(43px, 12vw, 64px);
+  height: clamp(43px, 12vw, 64px);
+  left: 17px;
+  top: -7px;
+  background: #34356f;
+}
+
+.love-intro {
+  background: radial-gradient(
+    circle at 50% 43%,
+    #6575b8 0%,
+    #34356f 54%,
+    #171a48 100%
+  );
+}
+
+
+/* =========================================================
+   23. JOINED HEART INTRO
+========================================================= */
+
+.intro-hearts {
+  position: absolute;
+  width: min(78vw, 390px);
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.intro-heart,
+.joined-heart {
+  position: absolute;
+  color: #ffabc9;
+  font-size: clamp(75px, 19vw, 125px);
+  text-shadow: 0 0 18px #ffabc9aa, 0 0 55px #ff78b277;
+  opacity: 0;
+}
+
+.heart-left {
+  animation: heartMeetLeft 1.55s cubic-bezier(.2, .8, .2, 1) .12s forwards;
+}
+
+.heart-right {
+  animation: heartMeetRight 1.55s cubic-bezier(.2, .8, .2, 1) .12s forwards;
+}
+
+.joined-heart {
+  animation: joinedHeartGlow .85s ease 1.52s forwards;
+}
+
+.intro-envelope {
+  animation: envelopeArrive .65s cubic-bezier(.2, .8, .2, 1) 2.35s forwards;
+}
+
+.envelope-flap {
+  animation: flapOpen .7s ease-in-out 2.95s forwards;
+}
+
+.envelope-seal {
+  animation: sealFade .35s ease 2.85s forwards;
+}
+
+.envelope-letter {
+  animation: letterRise .9s cubic-bezier(.2, .8, .2, 1) 3.25s both;
+}
+
+.intro-caption {
+  animation: captionIn .6s ease 3.65s forwards;
+}
+
+.love-intro {
+  animation: introExit .8s ease 4.7s forwards;
+}
+
+@keyframes heartMeetLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-155px) scale(.55);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateX(0) scale(1.08);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0) scale(1.22);
+  }
+}
+
+@keyframes heartMeetRight {
+  0% {
+    opacity: 0;
+    transform: translateX(155px) scale(.55);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateX(0) scale(1.08);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0) scale(1.22);
+  }
+}
+
+@keyframes joinedHeartGlow {
+  0% {
+    opacity: 0;
+    transform: scale(.4);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 24px #ffb2d8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+
+/* =========================================================
+   24. SIDE NAVIGATION & PAGE PROGRESS
+========================================================= */
+
+/* Side arrows stay beside the book on both desktop and phone. */
+
+.page-navigation {
+  position: absolute;
+  z-index: 12;
+  left: -2px;
+  right: -2px;
+  top: 46%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  pointer-events: none;
+}
+
+.nav-arrow {
+  pointer-events: auto;
+  width: 43px;
+  height: 43px;
+  background: #ffffff24;
+  border: 1px solid #ffffff88;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 5px 18px #11133c55;
+  color: #fff;
+  font-size: 23px;
+}
+
+#prevBtn {
+  transform: translateX(-8px);
+}
+
+#nextBtn {
+  transform: translateX(8px);
+}
+
+.nav-arrow:not(:disabled):hover {
+  background: #e17fa1;
+  transform: scale(1.08);
+}
+
+.progress-wrap {
+  position: relative;
+  width: 115px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  margin: 15px auto 0;
+}
+
+.nav-hint {
+  margin-top: 7px;
+}
+
+
+/* =========================================================
+   25. FINAL PAGE-LEAF FLIP OVERRIDES
+========================================================= */
+
+/* True leaf turn: clone of the outgoing paper rotates from its spine. */
+
+.page {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.turning-leaf {
+  position: absolute !important;
+  z-index: 10 !important;
+  display: block !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 25px clamp(19px, 5vw, 36px) 48px !important;
+  overflow: hidden !important;
+  transform-style: preserve-3d !important;
+  backface-visibility: hidden !important;
+  box-shadow: inset 13px 0 18px -17px #7b604b, 8px 5px 20px #392b4c33 !important;
+  animation: leafForward .86s cubic-bezier(.55, .08, .25, 1) forwards !important;
+}
+
+.turning-leaf.turning-next {
+  transform-origin: left center !important;
+  border-left: 1px solid #d6c5b4;
+}
+
+.turning-leaf.turning-prev {
+  transform-origin: right center !important;
+  animation: leafBackward .86s cubic-bezier(.55, .08, .25, 1) forwards !important;
+}
+
+.turning-leaf:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #6d5b4b30,
+    transparent 13%,
+    transparent 75%,
+    #4a35451a
+  );
+}
+
+@keyframes leafForward {
+  0% {
+    transform: rotateY(0);
+    filter: brightness(1);
+  }
+
+  42% {
+    filter: brightness(.82);
+  }
+
+  100% {
+    transform: rotateY(-180deg);
+    filter: brightness(.72);
+  }
+}
+
+@keyframes leafBackward {
+  0% {
+    transform: rotateY(0);
+    filter: brightness(1);
+  }
+
+  42% {
+    filter: brightness(.82);
+  }
+
+  100% {
+    transform: rotateY(180deg);
+    filter: brightness(.72);
+  }
+}
+
+
+/* =========================================================
+   26. QUIZ RESPONSE TIMING
+========================================================= */
+
+/* Quiz response pauses, then advances on its own. */
+
+
+/* =========================================================
+   27. FINAL HEART ANIMATION
+========================================================= */
+
+.final-panel {
+  position: relative;
+}
+
+.final-heart {
+  font-size: 0;
+  position: relative;
+  width: 130px;
+  height: 100px;
+  margin: 0 auto 22px;
+}
+
+.final-heart:before,
+.final-heart:after {
+  content: "❤️";
+  position: absolute;
+  top: 0;
+  color: #e982aa;
+  font-size: 75px;
+  text-shadow: 0 0 15px #ff9fc9, 0 0 34px #ed75a6;
+}
+
+.final-heart:before {
+  left: 4px;
+  animation: finalHeartLeft 2.4s ease-in-out infinite;
+}
+
+.final-heart:after {
+  right: 4px;
+  animation: finalHeartRight 2.4s ease-in-out infinite;
+}
+
+@keyframes finalHeartLeft {
+  0%, 20% {
+    transform: translateX(-22px) scale(.8);
+    opacity: .7;
+  }
+
+  48%, 70% {
+    transform: translateX(15px) scale(1.12);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-22px) scale(.8);
+    opacity: .7;
+  }
+}
+
+@keyframes finalHeartRight {
+  0%, 20% {
+    transform: translateX(22px) scale(.8);
+    opacity: .7;
+  }
+
+  48%, 70% {
+    transform: translateX(-15px) scale(1.12);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(22px) scale(.8);
+    opacity: .7;
+  }
+}
+
+.final-panel:after {
+  content: "✦  ♥  ✦";
+  display: block;
+  color: #e58db0;
+  letter-spacing: 13px;
+  font-size: 17px;
+  text-shadow: 0 0 16px #f49abd;
+  animation: finalSparkle 1.8s ease-in-out infinite;
+}
+
+@keyframes finalSparkle {
+  50% {
+    opacity: .35;
+    transform: scale(1.16);
+  }
+}
+
+
+/* =========================================================
+   28. FINAL MOBILE OVERRIDES
+========================================================= */
+
+@media (max-width: 430px) {
+  .moon {
+    right: 7%;
+    top: 5%;
+    width: 48px;
+    height: 48px;
+  }
+
+  .moon:after {
+    width: 46px;
+    height: 46px;
+    left: 14px;
+    top: -6px;
+  }
+
+  .page-navigation {
+    top: 45%;
+    left: -1px;
+    right: -1px;
+  }
+
+  .nav-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  #prevBtn {
+    transform: translateX(-2px);
+  }
+
+  #nextBtn {
+    transform: translateX(2px);
+  }
+
+  .turning-leaf {
+    padding: 21px 17px 45px !important;
+  }
+
+  .intro-caption {
+    top: calc(50% + 132px);
+  }
+}
+
+
+/* =========================================================
+   29. SPECIAL DAY PAGE
+========================================================= */
+
+.special-day-panel {
+  padding-top: 22px;
+}
+
+.special-day-heart {
+  font-size: 65px;
+  color: #e17b9e;
+  text-shadow: 0 0 20px #ec8caf99;
+  animation: heartBeat 1.8s infinite;
+  margin: 12px 0;
+}
+
+.date-neon-card {
+  position: relative;
+  max-width: 390px;
+  margin: 22px auto;
+  padding: 26px 12px;
+  border-radius: 13px;
+  background:
+    linear-gradient(#29202d99, #29202d99),
+    repeating-linear-gradient(
+      45deg,
+      #4b3434,
+      #4b3434 5px,
+      #382c35 5px,
+      #382c35 10px
+    );
+  border: 5px solid #54414c;
+  box-shadow: 0 8px 22px #39273d33;
+}
+
+.date-small,
+.date-caption {
+  display: block;
+  color: #ffe1ed;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.neon-date {
+  margin: 17px 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(29px, 8vw, 43px);
+  font-weight: bold;
+  color: #ff9fc8;
+  text-shadow:
+    0 0 5px #ffb6d5,
+    0 0 12px #ff83b7,
+    0 0 25px #f15b9c,
+    0 0 42px #e94791;
+  animation: neonPulse 2s ease-in-out infinite alternate;
+}
+
+.date-caption {
+  font-family: "Caveat", cursive;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.special-message {
+  max-width: 350px;
+  margin: 20px auto;
+  color: #897b91;
+  font-family: "Caveat", cursive;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.duration-card {
+  max-width: 390px;
+  margin: 20px auto;
+  padding: 17px 10px;
+  background: #fff0f5;
+  border: 1px solid #f1cbd9;
+  border-radius: 14px;
+  box-shadow: 0 5px 16px #d96b911c;
+}
+
+.duration-heading {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #b46b88;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.duration-counter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.duration-counter div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.duration-counter strong {
+  font-family: "Playfair Display", serif;
+  color: #c65e88;
+  font-size: clamp(21px, 6vw, 29px);
+}
+
+.duration-counter small {
+  font-size: 9px;
+  color: #9c8192;
+}
+
+.duration-card p {
+  font-family: "Caveat", cursive;
+  color: #c16c91;
+  font-size: 18px;
+  margin: 13px 0 0;
+}
+
+@keyframes neonPulse {
+  from {
+    filter: brightness(.85);
+  }
+
+  to {
+    filter: brightness(1.3);
+  }
+}
+
+
+/* =========================================================
+   30. WELCOME PAGE - EMOJI HEART OVERRIDES
+========================================================= */
+
+/* WELCOME PAGE – NEW FLYING HEART DESIGN */
+
+.intro-heart {
+  background: linear-gradient(
+    145deg,
+    #ffb4d2 0%,
+    #ff5c9b 45%,
+    #d91f70 100%
+  ) !important;
+
+  clip-path: polygon(
+    50% 92%,
+    5% 48%,
+    0% 30%,
+    8% 12%,
+    23% 4%,
+    38% 9%,
+    50% 25%,
+    62% 9%,
+    77% 4%,
+    92% 12%,
+    100% 30%,
+    95% 48%
+  );
+
+  border-radius: 0 !important;
+
+  filter:
+    drop-shadow(0 0 10px #ff5c9b)
+    drop-shadow(0 0 20px #ff5c9b);
+}
+
+.intro-heart {
+  background: none !important;
+  border: none !important;
+  clip-path: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  font-family: "Segoe UI Emoji", sans-serif;
+  font-size: 65px;
+  line-height: 1;
+  filter: drop-shadow(0 0 12px #ff6b9d);
+}
+
+.intro-heart::before,
+.intro-heart::after {
+  display: none !important;
+}
+
+
+/* =========================================================
+   31. UNIFORM SCRAPBOOK PAGE SYSTEM
+========================================================= */
+
+:root {
+  --scrapbook-height: min(680px, calc(100svh - 205px));
+}
+
+/* Fixed book dimensions */
+
+.book {
+  height: var(--scrapbook-height);
+  min-height: 0;
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* All story pages use the same available space */
+
+.story-panel {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  box-sizing: border-box;
+  padding: 24px 0 18px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e4b1c5 transparent;
+
+  overscroll-behavior: contain;
+}
+
+/* Keep the page footer visible */
+
+.page-footer {
+  z-index: 5;
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   32. MOBILE BOOK DIMENSIONS
+========================================================= */
+
+@media (max-width: 600px) {
+  :root {
+    --scrapbook-height: min(650px, calc(100svh - 190px));
+  }
+
+  .app-shell {
+    width: 100%;
+  }
+
+  .book-wrap {
+    width: 100%;
+  }
+
+  .book {
+    width: 100%;
+  }
+
+  .page {
+    width: 100%;
+    min-height: 0 !important;
+    padding: 19px 17px 45px;
+  }
+
+  .story-panel {
+    min-height: 0 !important;
+    padding: 18px 0 15px;
+    gap: 8px;
+  }
+
+  .welcome-art {
+    flex-shrink: 0;
+  }
+
+  .letter-paper {
+    margin-top: 12px;
+  }
+
+  .memory-grid {
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .duration-card {
+    margin: 12px auto;
+    padding: 14px 8px;
+  }
+
+  .date-neon-card {
+    margin: 12px auto;
+    padding: 18px 10px;
+  }
+
+  .promise-note,
+  .wish-card {
+    margin: 14px auto;
+  }
+}
+
+
+/* =========================================================
+   33. VERY SHORT PHONE SCREENS
+========================================================= */
+
+@media (max-height: 650px) {
+  :root {
+    --scrapbook-height: calc(100svh - 165px);
+  }
+
+  .topbar {
+    margin-bottom: 8px;
+  }
+
+  .story-panel {
+    padding-top: 12px;
+  }
+}
+
+
+/* =========================================================
+   34. LETTER PAGE - COMPACT FIT
+========================================================= */
+
+.story-panel[data-page="1"] {
+  overflow: hidden !important;
+  padding-top: 12px;
+  padding-bottom: 5px;
+}
+
+.story-panel[data-page="1"] .eyebrow {
+  margin-bottom: 7px;
+}
+
+.story-panel[data-page="1"] h2 {
+  margin-bottom: 8px;
+}
+
+.story-panel[data-page="1"] .letter-paper {
+  margin-top: 10px;
+  padding: 16px 20px 13px;
+}
+
+.story-panel[data-page="1"] .letter-paper h3 {
+  margin-bottom: 7px;
+}
+
+.story-panel[data-page="1"] .letter-paper p {
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 6px 0;
+}
+
+.story-panel[data-page="1"] .signature {
+  margin-top: 6px;
+}
+
+.story-panel[data-page="1"] .handwritten {
+  margin-top: 8px;
+}
+
+
+/* =========================================================
+   35. LETTER PAGE - MOBILE OVERRIDES
+========================================================= */
+
+@media (max-width: 430px) {
+  .story-panel[data-page="1"] {
+    padding-top: 10px;
+  }
+
+  .story-panel[data-page="1"] .letter-paper {
+    padding: 13px 15px 11px;
+    margin-top: 8px;
+  }
+
+  .story-panel[data-page="1"] .letter-paper p {
+    font-size: 17px;
+    line-height: 1.22;
+    margin: 5px 0;
+  }
+
+  .story-panel[data-page="1"] .letter-paper h3 {
+    font-size: 23px;
+  }
+
+  .story-panel[data-page="1"] .signature {
+    font-size: 19px;
+  }
+
+  .story-panel[data-page="1"] .handwritten {
+    font-size: 16px;
+    margin-top: 6px;
+  }
+}
+
+/* MEMORY PHOTO FIXED SIZE */
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px;
+}
+
+.photo-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
